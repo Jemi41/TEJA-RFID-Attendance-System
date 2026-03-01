@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEJA - Book Classroom</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-teja shadow-sm mb-5">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="{{ url_for('lecturer_dashboard') }}">
+            <img src="{{ url_for('static', filename='utem_logo.png') }}" 
+                 alt="UTeM Logo" 
+                 height="55" 
+                 class="me-3 bg-white rounded p-1 shadow-sm">
+            <span class="fs-4">TEJA PORTAL</span>
+        </a>
+        <div class="ms-auto">
+            <span class="text-light me-3 small">Logged in as Lecturer</span>
+            <a href="{{ url_for('logout') }}" class="btn btn-teja-gold btn-sm px-3 shadow-sm">Logout</a>
+        </div>
+    </div>
+</nav>
+
+    <div class="container mb-5">
+        <h4 class="fw-bold text-teja-blue mb-4">Classroom & Schedule Management</h4>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+                <strong>{{ message }}</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <div class="card card-teja shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Book a Room (Semester Recurring)</h5>
+                <form action="{{ url_for('book_classroom') }}" method="POST" class="row g-3">
+                    <div class="col-md-12">
+                        <label class="form-label small fw-bold">Academic Session</label>
+                        <select name="session_id" class="form-select border-0 bg-light" required>
+                            <option value="" selected disabled>Select Session...</option>
+                            {% for s in sessions %}<option value="{{ s[0] }}">{{ s[1] }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold">Subject</label>
+                        <select name="subject_id" class="form-select border-0 bg-light" required>
+                            <option value="" selected disabled>Select Subject...</option>
+                            {% for sub in subjects %}<option value="{{ sub[0] }}">{{ sub[1] }} - {{ sub[2] }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold">Classroom</label>
+                        <select name="classroom_id" class="form-select border-0 bg-light" required>
+                            <option value="" selected disabled>Select Room...</option>
+                            {% for room in classrooms %}<option value="{{ room[0] }}">{{ room[1] }} - {{ room[2] }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-bold">Day of Class</label>
+                        <select name="day_of_week" class="form-select border-0 bg-light" required>
+                            <option value="0">Monday</option><option value="1">Tuesday</option>
+                            <option value="2">Wednesday</option><option value="3">Thursday</option>
+                            <option value="4">Friday</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-bold">Start Time</label>
+                        <input type="time" name="start_time" class="form-control border-0 bg-light" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-bold">End Time</label>
+                        <input type="time" name="end_time" class="form-control border-0 bg-light" required>
+                    </div>
+                    <div class="col-12 mt-4">
+                        <button type="submit" class="btn btn-teja-gold w-100 py-2 fw-bold shadow-sm">
+                            Generate Semester Schedule
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card card-teja shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4 text-teja-blue text-center">📅 My Weekly Timetable</h5>
+                <div class="row g-2">
+                    {% set days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] %}
+                    {% for i in range(5) %}
+                    <div class="col-md"> 
+                        <h6 class="text-center bg-light py-2 rounded mb-3 small fw-bold">{{ days[i] }}</h6>
+                        {% if timetable and timetable[i] %}
+                            {% for class in timetable[i] %}
+                            <div class="card mb-2 border-0 shadow-sm bg-white" style="border-left: 4px solid var(--secondary-blue) !important;">
+                                <div class="card-body p-2 position-relative">
+                                    <a href="{{ url_for('delete_series', sub_id=class.sub_id, room_id=class.room_id, day=class.day_idx, time=class.start) }}" 
+                                       class="position-absolute top-0 end-0 me-2 mt-1 text-danger small"
+                                       onclick="return confirm('Delete ALL {{ class.code }} classes for the semester?')" style="text-decoration: none;">&times;</a>
+                                    <h6 class="card-title text-teja-blue fw-bold mb-1" style="font-size: 0.8rem;">{{ class.code }}</h6>
+                                    <p class="card-text tiny-text mb-1">{{ class.room }}</p>
+                                    <span class="badge bg-light text-dark border p-1" style="font-size: 0.65rem;">{{ class.start }}</span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-center text-muted tiny-text mt-2">Free</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-teja shadow-sm border-0 mb-5">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">📋 All Scheduled Dates</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="bg-light">
+                            <tr class="small text-teja-blue">
+                                <th class="py-3 ps-4">Date</th>
+                                <th class="py-3">Time</th>
+                                <th class="py-3">Subject & Room</th>
+                                <th class="py-3 text-end pe-4">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in my_bookings %}
+                            <tr>
+                                <td class="ps-4 small">{{ booking[4] }}</td> 
+                                <td class="small">{{ booking[5] }} - {{ booking[6] }}</td> 
+                                <td>
+                                    <span class="fw-bold text-dark small">{{ booking[2] }}</span><br>
+                                    <small class="badge bg-light text-muted border">{{ booking[3] }}</small>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a href="{{ url_for('modify_booking', id=booking[0]) }}" class="btn btn-outline-primary btn-sm rounded-pill px-3 me-1">Modify</a>
+                                    <a href="{{ url_for('delete_booking', id=booking[0]) }}" class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="return confirm('Cancel this class?')">Cancel</a>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="4" class="text-center py-4 text-muted small">No upcoming classes scheduled.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-5 mt-5 border-top bg-white">
+        <p class="text-muted tiny-text mb-0">Tepat • Efisien • Jelas • Amanah</p>
+        <p class="text-muted small">Smart Classes Attendance System © 2026</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Smart Attendance - Admin</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        
+        <div class="alert alert-info">
+            Welcome, <strong>{{ session.full_name }}</strong>!
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card text-center p-4 shadow-sm">
+                    <h3>📚 Manage Subjects</h3>
+                    <p>Add, Remove, or View Subjects</p>
+                    <a href="{{ url_for('manage_subjects') }}" class="btn btn-primary">Go to Subjects</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card text-center p-4 shadow-sm">
+                    <h3>🏫 Manage Classrooms</h3>
+                    <p>Add, Remove, or View Classrooms</p>
+                    <a href="{{ url_for('manage_classrooms') }}" class="btn btn-primary">Go to Classrooms</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card text-center p-4 shadow-sm">
+                    <h3>📝 Modify Attendance</h3>
+                    <p>Edit Student Records</p>
+                    <a href="{{ url_for('attendance_menu') }}" class="btn btn-warning">Manage Attendance</a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3"> <div class="card text-center p-4 shadow-sm border-primary">
+                    <h3 class="text-primary">👥 Manage Users</h3>
+                    <p>Register new Lecturers or Admins</p>
+                    <a href="{{ url_for('manage_users') }}" class="btn btn-primary">Go to Users</a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-center p-4 shadow-sm border-success">
+                    <h3 class="text-success">🎓 Manage Students</h3>
+                    <p>Register Students & Faculties</p>
+                    <a href="{{ url_for('manage_students') }}" class="btn btn-success">Go to Students</a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card text-center p-4 shadow-sm">
+                    <div class="card-body">
+                    <h5 class="card-title">📅 Academic Calendar</h5>
+                    <p class="card-text">Set semester dates, holidays, and weeks.</p>
+                    <a href="{{ url_for('manage_sessions') }}" class="btn btn-primary">Manage Sessions</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

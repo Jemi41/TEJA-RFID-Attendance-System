@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Status</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card p-4 shadow-sm mx-auto" style="max-width: 600px;">
+            <h3>Update Status</h3>
+            <p>Student: <strong>{{ record[1] }}</strong></p>
+            
+            <form action="{{ url_for('save_attendance_changes', action_type='create' if record[0] == 0 else 'update') }}" method="POST">
+                
+                {% if record[0] != 0 %}
+                    <input type="hidden" name="record_id" value="{{ record[0] }}">
+                {% else %}
+                    <input type="hidden" name="student_id" value="{{ student_id }}">
+                    <input type="hidden" name="subject_id" value="{{ subject_id }}">
+                {% endif %}
+
+                <div class="mb-3">
+                    <label class="form-label">Date</label>
+                    <input type="date" name="scan_date" class="form-control" value="{{ record[2] }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Time</label>
+                    <input type="time" name="scan_time" class="form-control" value="{{ record[3] }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <select name="status" class="form-select">
+                        <option value="Present" {% if record[4] == 'Present' %}selected{% endif %}>Present</option>
+                        <option value="Late" {% if record[4] == 'Late' %}selected{% endif %}>Late</option>
+                        <option value="Excused" {% if record[4] == 'Excused' %}selected{% endif %}>Excused</option>
+                        <option value="MC" {% if record[4] == 'MC' %}selected{% endif %}>MC</option>
+                        <option value="No Reason" {% if record[4] == 'No Reason' %}selected{% endif %}>No Reason</option>
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="{{ url_for('modify_attendance_record') }}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

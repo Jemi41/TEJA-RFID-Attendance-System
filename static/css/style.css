@@ -1,0 +1,118 @@
+/* =========================================
+   TEJA PORTAL - GLOBAL STYLES (60-30-10 RULE)
+   60% Primary: #f8f9fa (Neutral Backgrounds)
+   30% Secondary: #003366 (UTeM Blue - Headers/Nav)
+   10% Accent: #FFCC00 (UTeM Gold - Buttons/Alerts)
+   ========================================= */
+
+:root {
+    --primary-bg: #f8f9fa;      /* 60% Neutral */
+    --secondary-blue: #003366;  /* 30% UTeM Blue */
+    --accent-gold: #FFCC00;     /* 10% UTeM Gold */
+    --white: #ffffff;           /* ADDED THIS */
+    --text-muted: #6c757d;      /* ADDED THIS */
+}
+
+body.login-page {
+    background-color: var(--primary-bg);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* =========================================
+   LOGIN PAGE STYLES
+   ========================================= */
+
+body.login-page {
+    /* Subtle gradient to add depth to the 60% neutral space */
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    border: none;
+    border-radius: 20px;
+    background-color: var(--white);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+.login-logo {
+    max-width: 200px; /* Adjusted based on your screenshot */
+    height: auto;
+}
+
+.text-primary {
+    color: var(--secondary-blue) !important;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+/* =========================================
+   BUTTON STYLES (10% ACCENT)
+   ========================================= */
+
+/* Update this in your style.css */
+.btn-teja-gold {
+    background-color: #FFCC00 !important; /* Force UTeM Gold accent */
+    color: #003366 !important;           /* Force UTeM Blue text */
+    font-weight: 700;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    transition: all 0.3s ease-in-out !important; /* Smooth color change */
+}
+
+.btn-teja-gold:hover {
+    background-color: #003366 !important; /* Changes to Blue on hover */
+    color: #ffffff !important;           /* White text on blue */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 51, 102, 0.3);
+}
+
+/* =========================================
+   DASHBOARD & UI COMPONENTS
+   ========================================= */
+
+/* Navbar 30% Brand */
+.navbar-teja .navbar-brand {
+    color: #000000 !important; /* Forces the text to black */
+    font-weight: 700;
+}
+.navbar-teja .text-white {
+    color: #000000 !important; /* Also changes the "Welcome" text to black */
+}
+/* Subject Cards */
+.card-teja {
+    background-color: var(--white);
+    border: none;
+    border-left: 5px solid var(--secondary-blue); /* 30% Brand accent */
+    border-radius: 15px;
+    transition: transform 0.2s;
+}
+
+.card-teja:hover {
+    transform: translateY(-5px);
+}
+
+/* Progress Bars 10% Accent */
+.progress-teja {
+    background-color: #e9ecef;
+    height: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar-gold {
+    background-color: var(--accent-gold) !important;
+}
+
+/* Utility Classes */
+.text-teja-blue {
+    color: var(--secondary-blue);
+}
+
+.tiny-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}

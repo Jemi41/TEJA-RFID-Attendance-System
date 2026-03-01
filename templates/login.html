@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEJA - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-page">
+    <div class="container d-flex justify-content-center align-items-center vh-100">
+        <div class="card login-card shadow-lg">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <img src="{{ url_for('static', filename='utem_logo.png') }}" alt="UTeM Logo" class="login-logo mb-3">
+                    <h2 class="fw-bold text-primary">TEJA</h2>
+                    <p class="text-muted small">Tepat • Efisien • Jelas • Amanah</p>
+                </div>
+
+                {% if msg %}
+                <div class="alert alert-danger py-2 small text-center">{{ msg }}</div>
+                {% endif %}
+
+                <form action="{{ url_for('login') }}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Username</label>
+                        <input type="text" name="username" class="form-control" placeholder="Enter your ID" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold">Password</label>
+                        <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-teja-gold w-100 py-2 fw-bold shadow-sm">
+    Login to Portal
+</button>
+                </form>
+
+                <div class="text-center mt-4">
+                    <p class="text-muted tiny-text">Smart Classes Attendance System © 2026</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

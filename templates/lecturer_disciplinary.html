@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TEJA - Disciplinary Records</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-teja mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">TEJA PORTAL</a>
+            <div class="ms-auto">
+                <a href="{{ url_for('attendance_menu') }}" class="btn btn-outline-light btn-sm me-2">← Back</a>
+                <a href="{{ url_for('logout') }}" class="btn btn-teja-gold btn-sm">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mb-5">
+        <h4 class="fw-bold text-teja-blue mb-4">Student Disciplinary Records</h4>
+
+        <div class="card card-teja shadow-sm border-0 p-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="bg-light text-teja-blue uppercase small">
+                        <tr>
+                            <th>Date Triggered</th>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Subject</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for w in warnings %}
+                        <tr>
+                            <td class="fw-bold">{{ w.date_issued }}</td>
+                            <td>{{ w.matrix_no }}</td>
+                            <td>{{ w.student_name }}</td>
+                            <td><span class="badge bg-light text-dark border">{{ w.subject_code }}</span></td>
+                            <td class="text-center">
+                                <a href="{{ url_for('download_warning', warning_id=w.id) }}" class="btn btn-sm btn-teja-gold fw-bold px-3">
+                                    Download Copy
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% if not warnings %}
+                <div class="text-center py-4">
+                    <p class="text-muted">No warning letters issued for your subjects yet.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

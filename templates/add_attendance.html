@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEJA - Add Attendance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-teja shadow-sm mb-5">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <img src="{{ url_for('static', filename='utem_logo.png') }}" alt="Logo" height="30" class="me-2 bg-white rounded p-1">
+                TEJA PORTAL
+            </a>
+            <div class="ms-auto">
+                <a href="{{ url_for('attendance_menu') }}" class="btn btn-outline-light btn-sm px-3 me-2">← Back to Menu</a>
+                <a href="{{ url_for('logout') }}" class="btn btn-teja-gold btn-sm px-3 shadow-sm">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container d-flex justify-content-center align-items-center mb-5">
+        <div class="card card-teja shadow-lg border-0" style="width: 100%; max-width: 550px;">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold text-teja-blue">➕ Add Attendance</h3>
+                    <p class="text-muted small">Record manual attendance for class sessions</p>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }} border-0 shadow-sm small py-2">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form action="{{ url_for('add_attendance') }}" method="POST"> 
+                    
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Select Subject</label>
+                        <select name="subject_id" id="subject_select" class="form-select border-0 bg-light" required onchange="loadData()">
+                            <option value="" selected disabled>Choose Subject...</option>
+                            {% for sub in subjects %}
+                                <option value="{{ sub[0] }}">{{ sub[1] }} - {{ sub[2] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Select Class Date</label>
+                        <select name="date" id="date_select" class="form-select border-0 bg-light" disabled required>
+                            <option value="">Select Subject First...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Select Student</label>
+                        <select name="student_id" id="student_select" class="form-select border-0 bg-light" disabled required>
+                            <option value="">Select Subject First...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold">Attendance Status</label>
+                        <select name="status" class="form-select border-0 bg-light">
+                            <option value="Present">✅ Present</option>
+                            <option value="Late">🕒 Late</option>
+                            <option value="Medical">🏥 Medical Leave</option>
+                            <option value="Absent">❌ Absent</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-teja-gold py-2 fw-bold shadow-sm">
+                            Save Record
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-5 mt-auto border-top bg-white">
+        <p class="text-muted tiny-text mb-0">Tepat • Efisien • Jelas • Amanah</p>
+        <p class="text-muted small">Smart Classes Attendance System © 2026</p>
+    </footer>
+
+    <script>
+        function loadData() {
+            var subjectId = document.getElementById("subject_select").value;
+            var dateDropdown = document.getElementById("date_select");
+            var studentDropdown = document.getElementById("student_select");
+
+            dateDropdown.innerHTML = '<option value="">Loading...</option>';
+            studentDropdown.innerHTML = '<option value="">Loading...</option>';
+
+            fetch('/get_class_dates/' + subjectId)
+                .then(response => response.json())
+                .then(data => {
+                    dateDropdown.innerHTML = '<option value="" selected disabled>Select Date...</option>';
+                    data.forEach(item => {
+                        var option = document.createElement("option");
+                        option.value = item.value;
+                        option.text = item.display;
+                        dateDropdown.appendChild(option);
+                    });
+                    dateDropdown.disabled = false;
+                });
+
+            fetch('/get_enrolled_students/' + subjectId)
+                .then(response => response.json())
+                .then(data => {
+                    studentDropdown.innerHTML = '<option value="" selected disabled>Select Student...</option>';
+                    data.forEach(item => {
+                        var option = document.createElement("option");
+                        option.value = item.id;
+                        option.text = item.display;
+                        studentDropdown.appendChild(option);
+                    });
+                    studentDropdown.disabled = false;
+                });
+        }
+    </script>
+</body>
+</html>

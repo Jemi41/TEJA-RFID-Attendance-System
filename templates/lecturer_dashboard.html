@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEJA - Lecturer Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-teja shadow-sm mb-5">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="{{ url_for('lecturer_dashboard') }}">
+            <img src="{{ url_for('static', filename='utem_logo.png') }}" 
+                 alt="UTeM Logo" 
+                 height="55" 
+                 class="me-3 bg-white rounded p-1 shadow-sm">
+            <span class="fs-4">TEJA PORTAL</span>
+        </a>
+        <div class="ms-auto">
+            <span class="text-light me-3 small">Logged in as Lecturer</span>
+            <a href="{{ url_for('logout') }}" class="btn btn-teja-gold btn-sm px-3 shadow-sm">Logout</a>
+        </div>
+    </div>
+</nav>
+
+    <div class="container mb-5">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+                <strong>{{ message }}</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <div class="alert alert-info border-0 shadow-sm rounded-4 p-3 mb-5 d-flex align-items-center">
+            <span class="fs-4 me-2">👋</span>
+            <div>
+                Welcome, <strong>{{ session.full_name if session.full_name else session.username }}</strong>!
+            </div>
+        </div>
+
+        <h4 class="fw-bold text-teja-blue mb-4">Management Console</h4>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-teja shadow-sm border-0 h-100 text-center p-3">
+                    <div class="card-body">
+                        <div class="fs-1 mb-3">📚</div>
+                        <h5 class="fw-bold mb-2">My Subjects</h5>
+                        <p class="text-muted small mb-4">Select the subjects you are teaching.</p>
+                        <a href="{{ url_for('lecturer_subjects') }}" class="btn btn-primary w-100 rounded-pill py-2 fw-bold">Select / View Subjects</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-teja shadow-sm border-0 h-100 text-center p-3" style="border-left: 5px solid #198754 !important;">
+                    <div class="card-body">
+                        <div class="fs-1 mb-3">🎓</div>
+                        <h5 class="fw-bold mb-2 text-success">Enroll Students</h5>
+                        <p class="text-muted small mb-4">Add students to your classes.</p>
+                        <a href="{{ url_for('enroll_student') }}" class="btn btn-success w-100 rounded-pill py-2 fw-bold">Manage Students</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-teja shadow-sm border-0 h-100 text-center p-3">
+                    <div class="card-body">
+                        <div class="fs-1 mb-3">🏫</div>
+                        <h5 class="fw-bold mb-2">Book Classroom</h5>
+                        <p class="text-muted small mb-4">Reserve a room for your class.</p>
+                        <a href="{{ url_for('book_classroom') }}" class="btn btn-primary w-100 rounded-pill py-2 fw-bold">Book a Room</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-teja shadow-sm border-0 h-100 text-center p-3">
+                    <div class="card-body">
+                        <div class="fs-1 mb-3">📊</div>
+                        <h5 class="fw-bold mb-2 text-teja-blue">Attendance Reports</h5>
+                        <p class="text-muted small mb-4">View and modify student attendance.</p>
+                        <a href="{{ url_for('attendance_menu') }}" class="btn btn-teja-gold w-100 rounded-pill py-2 fw-bold shadow-sm">Manage Attendance</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-5 mt-5 border-top bg-white">
+        <p class="text-muted tiny-text mb-0">Tepat • Efisien • Jelas • Amanah</p>
+        <p class="text-muted small">Smart Classes Attendance System © 2026</p>
+    </footer>
+
+</body>
+</html>
